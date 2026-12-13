@@ -17,67 +17,97 @@ def _inject_custom_styles() -> None:
     st.markdown(
         """
         <style>
+        .stApp,
+        .stApp p,
+        .stApp span,
+        .stApp label,
+        .stApp div,
+        .stMarkdown,
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li {
+            color: #0f172a;
+        }
         .stApp {
-            background: radial-gradient(circle at top left, #132238 0%, #0b1120 48%, #070b14 100%);
-            color: #f1f5f9;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #f1f5f9 100%);
         }
         [data-testid="stSidebar"] {
-            background-color: #0f172a;
-            border-right: 1px solid rgba(148, 163, 184, 0.18);
+            background-color: #ffffff;
+            border-right: 1px solid #cbd5e1;
+        }
+        [data-testid="stSidebar"] * {
+            color: #0f172a;
         }
         .hero-box {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.28);
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-left: 6px solid #2563eb;
             border-radius: 14px;
             padding: 18px 22px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         }
         .hero-title {
             font-size: 1.75rem;
             font-weight: 700;
-            color: #f8fafc;
-            margin: 0 0 4px 0;
+            color: #0f172a !important;
+            margin: 0 0 6px 0;
         }
         .hero-sub {
-            color: #cbd5e1;
-            font-size: 0.96rem;
+            color: #334155 !important;
+            font-size: 0.98rem;
             margin: 0 0 12px 0;
         }
         .step-pill {
             display: inline-block;
-            background: rgba(30, 41, 59, 0.95);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #e2e8f0;
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            color: #0c4a6e !important;
+            font-weight: 600;
             border-radius: 999px;
             padding: 4px 12px;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             margin-right: 8px;
             margin-top: 4px;
         }
         .panel-card {
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
             border-radius: 12px;
             padding: 16px 18px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
         .flag-item {
-            background: rgba(30, 41, 59, 0.8);
-            border-left: 3px solid #f59e0b;
-            padding: 8px 12px;
-            border-radius: 6px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 4px solid #d97706;
+            padding: 9px 12px;
+            border-radius: 8px;
             margin-bottom: 8px;
-            color: #f8fafc;
-            font-size: 0.92rem;
+            color: #451a03 !important;
+            font-size: 0.93rem;
+            font-weight: 500;
         }
         .safe-item {
-            background: rgba(20, 83, 45, 0.35);
-            border-left: 3px solid #22c55e;
-            padding: 8px 12px;
-            border-radius: 6px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 4px solid #16a34a;
+            padding: 9px 12px;
+            border-radius: 8px;
             margin-bottom: 8px;
-            color: #dcfce7;
-            font-size: 0.92rem;
+            color: #14532d !important;
+            font-size: 0.93rem;
+            font-weight: 500;
+        }
+        div[data-testid="stMetric"] {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
+        div[data-testid="stMetric"] label,
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+            color: #0f172a !important;
         }
         </style>
         """,
@@ -117,7 +147,6 @@ def _clear_inputs() -> None:
 
 def _render_verdict_banner(report: dict) -> None:
     score = int(report["overall_risk_score"])
-    level = report["risk_level"]
     mode = report["ai_analysis"].get("analysis_mode", "unknown")
     mode_label = (
         "Gemini Structured AI" if mode == "gemini_structured" else "Offline Rule Fallback"
